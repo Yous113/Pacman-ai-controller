@@ -15,6 +15,10 @@ class Pacman(Entity):
         self.alive = True
         self.sprites = PacmanSprites(self)
 
+        # Assignment 1
+        self.controllerEnabled = False
+        self.pacmanController = None
+
     def reset(self):
         Entity.reset(self)
         self.direction = LEFT
@@ -30,7 +34,12 @@ class Pacman(Entity):
     def update(self, dt):	
         self.sprites.update(dt)
         self.position += self.directions[self.direction]*self.speed*dt
-        direction = self.getValidKey()
+        
+        if self.controllerEnabled and self.pacmanController is not None:
+            direction = self.pacmanController.getNextDirection()
+        else:
+            direction = self.getValidKey()
+        
         if self.overshotTarget():
             self.node = self.target
             if self.node.neighbors[PORTAL] is not None:

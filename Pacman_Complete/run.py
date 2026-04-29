@@ -12,6 +12,8 @@ from sprites import LifeSprites
 from sprites import MazeSprites
 from mazes import MazeController
 from mazedata import MazeData######
+from pacmanController import PacmanController
+
 
 class GameController(object):
     def __init__(self):
@@ -274,6 +276,10 @@ class GameController(object):
 if __name__ == "__main__":
     game = GameController()
     game.startGame()
+
+    game.pacman.controllerEnabled = True
+    game.pacman.pacmanController = PacmanController(game)
+    
     while True:
         game.update()
 
